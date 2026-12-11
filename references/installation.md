@@ -13,6 +13,8 @@ uv add django-unfold
 poetry add django-unfold
 ```
 
+Pin exact version to match this skill: `pip install django-unfold==0.112.0`.
+
 ## 2. INSTALLED_APPS (order critical)
 
 ```python
@@ -26,6 +28,9 @@ INSTALLED_APPS = [
     "unfold.contrib.guardian",          # optional: django-guardian
     "unfold.contrib.constance",         # optional: django-constance
     "unfold.contrib.location_field",    # optional: django-location-field
+    "unfold.contrib.hijack",            # optional: django-hijack (before "hijack")
+    "unfold.contrib.reversion",         # optional: django-reversion (before "reversion")
+    "unfold.contrib.reversion_compare", # optional: django-reversion-compare (before "reversion_compare")
     "django.contrib.admin",             # AFTER unfold
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -114,10 +119,18 @@ python manage.py collectstatic
 
 Forgetting this is the most common cause of missing styles in production.
 
-## 8. Django Version Requirements
+## 8. Version Requirements (as of 0.112.0)
 
-- Unfold ≥ 0.90: requires **Django 5.0+** (Django 4.2 support dropped)
-- Unfold < 0.90: supports Django 4.2+
+| Unfold | Django | Python |
+|--------|--------|--------|
+| ≥ 0.111.0 (incl. current 0.112.0) | >=5.2 | >=3.13 |
+| 0.97.0 – 0.110.x | >=5.2 | >=3.12 |
+| 0.92.0 – 0.96.x | >=5.1 | >=3.12 |
+| 0.91.0 | >=5.1 | >=3.11 |
+| 0.90.0 | >=5.0 | >=3.11 |
+| < 0.90.0 | >=4.2 | >=3.11 |
+
+Dropping points: 0.90.0 dropped Django 4.2, 0.91.0 dropped Django 5.0, 0.92.0 dropped Python 3.11, 0.97.0 dropped Django 5.1, 0.111.0 dropped Python 3.12.
 
 → Next steps: configure `UNFOLD` dict in `references/configuration.md`
 → Set up sidebar navigation and colors in `references/theming.md`
