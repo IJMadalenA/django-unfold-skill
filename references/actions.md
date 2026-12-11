@@ -125,6 +125,8 @@ class OrderAdmin(ModelAdmin):
 
 Display a confirmation modal before executing an action. The action only runs when the user confirms. Supports both simple confirmation and custom forms.
 
+> **Docs warning:** the official dialog-actions docs page shows the submit-button key as `"submit_text"`, but the 0.112.0 code reads **`form_submit_text`** (`unfold/decorators.py`, `ActionDialog` in `unfold/dataclasses.py`). Use `form_submit_text` — `submit_text` is ignored and the button falls back to "Submit".
+
 ### Simple Confirmation Dialog
 
 ```python

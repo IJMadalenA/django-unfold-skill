@@ -96,6 +96,7 @@ def show_dropdown(self, obj):
         "title": "Custom title",
         "striped": True,
         "height": 200,
+        "max_height": 300,  # max-height in px (emitted together with height/width)
         "width": 240,
         "items": [
             {"title": "First", "link": "#"},
