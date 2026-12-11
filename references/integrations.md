@@ -274,8 +274,9 @@ the hijack buttons on the user changelist. No admin re-registration needed.
 
 ## 12. django-waffle (since 0.103.0)
 
-No templates to override — Unfold only replaces the `Flag` admin (its users
-field becomes an autocomplete). Unregister waffle's admins and re-register:
+No templates to override — Unfold only replaces the `Flag` admin (its
+`users` and `groups` fields become autocomplete fields). Unregister waffle's
+admins and re-register:
 
 ```python
 from django.contrib import admin

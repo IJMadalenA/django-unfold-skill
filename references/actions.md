@@ -142,7 +142,7 @@ class OrderAdmin(ModelAdmin):
         dialog={
             "title": "Archive Orders",
             "description": "This will archive all orders older than 90 days.",
-            "submit_text": "Yes, Archive",  # default: "Submit"
+            "form_submit_text": "Yes, Archive",  # default: "Submit"
         },
     )
     def confirm_archive(self, request, form):

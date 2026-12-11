@@ -91,25 +91,34 @@ class MyModelAdmin(ModelAdmin):
     pass  # Already styled — add options as needed
 ```
 
-## 6. Parallel Admin (Run Default + Unfold Side by Side)
+## 6. Parallel Admin (Two Unfold Sites Side by Side)
 
-Useful for gradual migration from standard Django admin:
+Unfold overrides `admin/base.html` and other admin templates app-wide
+(`"unfold"` first in `INSTALLED_APPS`), so a plain
+`django.contrib.admin.AdminSite` renders Unfold templates and crashes with
+`NoReverseMatch` (Unfold URL patterns missing). Every additional site must
+subclass `unfold.sites.UnfoldAdminSite` (see `references/advanced.md` §2):
 
 ```python
-# admin_default.py — separate file for default admin
-from django.contrib.admin import AdminSite
+# admin_sites.py
+from unfold.sites import UnfoldAdminSite
 
-default_admin = AdminSite(name="default_admin")
+legacy_admin = UnfoldAdminSite(name="legacy_admin")
+```
 
+```python
 # urls.py
 from django.contrib import admin  # Unfold-powered
-from .admin_default import default_admin
+from .admin_sites import legacy_admin
 
 urlpatterns = [
-    path("admin/", admin.site.urls),            # Unfold admin
-    path("django-admin/", default_admin.urls),  # Original admin
+    path("admin/", admin.site.urls),            # default Unfold site
+    path("legacy-admin/", legacy_admin.urls),   # second Unfold site
 ]
 ```
+
+Models are registered per site: `@admin.register(MyModel, site=legacy_admin)`
+on one site does not make the model appear on the other.
 
 ## 7. Collectstatic (Production)
 

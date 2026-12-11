@@ -73,9 +73,10 @@ UNFOLD = {
     "THEME": None,  # None = user can switch; "dark" or "light" = forced
 
     # ── Login page ────────────────────────────────────────────────────
+    # NOTE: "redirect_after" exists in the defaults but is consumed nowhere
+    # in 0.112.0 (no effect) — omit it; use Django's standard login redirect.
     "LOGIN": {
         "image": lambda request: static("img/login-bg.jpg"),
-        "redirect_after": lambda request: reverse_lazy("admin:index"),
         # Custom form (must inherit from unfold.forms.AuthenticationForm)
         "form": "myapp.forms.CustomLoginForm",
     },
